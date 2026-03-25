@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharat Chandra — Senior DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --surface: #ffffff;
+    --ink: #1a1a18;
+    --ink-muted: #6b6b66;
+    --accent: #2a5caa;
+    --accent-light: #e8eef8;
+    --border: #e2e0db;
+    --tag-bg: #f0ede8;
+    --green: #2d7a4f;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,245,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-left { }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    background: var(--accent-light);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    max-width: 440px;
+    margin-bottom: 36px;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  .hero-right {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 20px;
+    opacity: 0;
+    transform: translateX(30px);
+    animation: slideIn 0.6s forwards;
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.2s; }
+  .stat-card:nth-child(2) { animation-delay: 0.35s; }
+  .stat-card:nth-child(3) { animation-delay: 0.5s; }
+  .stat-card:nth-child(4) { animation-delay: 0.65s; }
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--accent);
+    min-width: 64px;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.4; }
+  .stat-label strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.92rem; }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    line-height: 1.1;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px rgba(42,92,170,0.08);
+  }
+  .skill-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--ink);
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* EXPERIENCE */
+  .experience-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+  .exp-meta { }
+  .exp-company {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .exp-role {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+  .exp-desc {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--ink);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 24px rgba(42,92,170,0.08);
+  }
+  .project-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    background: var(--tag-bg);
+    border-radius: 2px;
+    color: var(--ink-muted);
+  }
+
+  /* CERTIFICATIONS */
+  .cert-list { display: flex; flex-direction: column; gap: 16px; }
+  .cert-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .cert-badge {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #f7941d, #f15a24);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1.2rem; flex-shrink: 0;
+  }
+  .cert-name { font-weight: 500; font-size: 0.95rem; }
+  .cert-issuer { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--ink-muted); }
+  .cert-status {
+    margin-left: auto;
+    background: #e8f5ee;
+    color: var(--green);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .contact-left .section-label { color: #8899cc; }
+  .contact-left .section-title { color: #fff; margin-bottom: 16px; }
+  .contact-desc { color: #999; font-size: 0.9rem; line-height: 1.8; }
+  .contact-right { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 16px 20px;
+  }
+  .contact-icon { font-size: 1.1rem; }
+  .contact-detail { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: #ccc; }
+  .contact-detail span { display: block; font-size: 0.65rem; color: #666; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 40px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* FADE IN */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.7s forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-right { display: none; }
+    section { padding: 60px 24px; }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+    .contact-wrap { grid-template-columns: 1fr; padding: 36px 24px; }
+    nav { padding: 0 24px; }
+    .nav-links { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Sharat Chandra</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-left fade-up">
+    <div class="hero-tag">Available for Senior Roles</div>
+    <h1>Senior<br><em>DevOps</em><br>Engineer</h1>
+    <p class="hero-desc">5+ years architecting scalable CI/CD pipelines, automating cloud infrastructure, and managing containerized workloads across AWS and Azure for enterprise-scale systems.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">5+</div>
+      <div class="stat-label"><strong>Years of Experience</strong>CI/CD, Cloud & Kubernetes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">60%</div>
+      <div class="stat-label"><strong>Infrastructure Setup Time Reduced</strong>via Terraform automation</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">70%</div>
+      <div class="stat-label"><strong>Manual Effort Eliminated</strong>through Python & Bash scripting</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">25%</div>
+      <div class="stat-label"><strong>AWS Cost Reduction</strong>via Cost Explorer optimization</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-category">Cloud</div>
+      <div class="skill-tags">
+        <span class="tag">AWS EKS</span><span class="tag">EC2</span><span class="tag">Lambda</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">Azure AKS</span><span class="tag">GCP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Containers & Orchestration</div>
+      <div class="skill-tags">
+        <span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">OpenShift</span><span class="tag">Helm</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">CI/CD</div>
+      <div class="skill-tags">
+        <span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span><span class="tag">Azure DevOps</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Infrastructure as Code</div>
+      <div class="skill-tags">
+        <span class="tag">Terraform</span><span class="tag">CloudFormation</span><span class="tag">Ansible</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Monitoring & Observability</div>
+      <div class="skill-tags">
+        <span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Splunk</span><span class="tag">ELK</span><span class="tag">New Relic</span><span class="tag">CloudWatch</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Security & Scripting</div>
+      <div class="skill-tags">
+        <span class="tag">SonarQube</span><span class="tag">Twistlock</span><span class="tag">RBAC</span><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">Groovy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Experience</div>
+  <div class="experience-list">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Walmart Global Tech</div>
+        <div class="exp-period">Jul 2024 — Present</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Sr. DevOps Engineer</div>
+        <div class="exp-desc">Designed end-to-end CI/CD automation and containerized microservices architecture for enterprise-scale retail platforms. Provisioned AWS infrastructure using Terraform to support high-availability environments across DEV, QA, and PROD.</div>
+        <ul class="exp-bullets">
+          <li>Built scalable CI/CD pipelines using Jenkins, GitLab CI, and GitHub Actions for microservices handling millions of daily transactions</li>
+          <li>Automated AWS infrastructure provisioning with Terraform, reducing environment setup time by 60%</li>
+          <li>Optimized Kubernetes (EKS) clusters through autoscaling, resource tuning, and rolling deployments</li>
+          <li>Integrated DevSecOps tools (SonarQube, Twistlock, Checkmarx) into pipelines for early vulnerability detection</li>
+          <li>Identified underutilized AWS resources using Cost Explorer, reducing monthly infrastructure spend by 25%</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-company">Jade Global</div>
+        <div class="exp-period">Jan 2020 — Jul 2022</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Platform Engineer</div>
+        <div class="exp-desc">Automated build and release workflows, containerized enterprise applications, and improved infrastructure reliability across DEV, QA, and PROD using Jenkins, Docker, and AWS.</div>
+        <ul class="exp-bullets">
+          <li>Implemented CI/CD pipelines using Jenkins and Groovy, reducing release cycle time by 40% across 10+ applications</li>
+          <li>Containerized 15+ microservices using Docker and Docker Compose, cutting deployment failures by 35%</li>
+          <li>Built Prometheus and Grafana dashboards, reducing incident MTTD by 50%</li>
+          <li>Automated ETL workflows using Python, Bash, and Cron, improving operational efficiency by 60%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <div class="section-title">Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon">⚙️</div>
+      <div class="project-title">Multi-Environment CI/CD Pipeline</div>
+      <div class="project-desc">Designed and implemented end-to-end CI/CD automation using Jenkins, GitLab CI, and GitHub Actions for high-traffic microservices at Walmart. Enabled deployment across DEV, QA, and PROD with zero-downtime canary releases and feature flagging via LaunchDarkly.</div>
+      <div class="project-tags">
+        <span class="project-tag">Jenkins</span><span class="project-tag">GitLab CI</span><span class="project-tag">GitHub Actions</span><span class="project-tag">LaunchDarkly</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">☁️</div>
+      <div class="project-title">AWS Infrastructure Automation</div>
+      <div class="project-desc">Built reusable Terraform modules to provision AWS infrastructure (EC2, EKS, S3, IAM, RDS) for enterprise retail platforms. Reduced environment setup time by 60% and eliminated configuration drift across all environments.</div>
+      <div class="project-tags">
+        <span class="project-tag">Terraform</span><span class="project-tag">AWS EKS</span><span class="project-tag">EC2</span><span class="project-tag">CloudFormation</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">🔍</div>
+      <div class="project-title">Centralized Observability Platform</div>
+      <div class="project-desc">Architected a centralized monitoring stack using Splunk, Grafana, Prometheus, and CloudWatch. Enabled real-time alerting and reduced mean time to detection (MTTD) for production incidents by 50%.</div>
+      <div class="project-tags">
+        <span class="project-tag">Splunk</span><span class="project-tag">Grafana</span><span class="project-tag">Prometheus</span><span class="project-tag">CloudWatch</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">🛡️</div>
+      <div class="project-title">DevSecOps Pipeline Integration</div>
+      <div class="project-desc">Embedded security scanning tools (SonarQube, Twistlock, Checkmarx) directly into CI/CD pipelines to enforce shift-left security. Enabled early vulnerability detection before code reaches production.</div>
+      <div class="project-tags">
+        <span class="project-tag">SonarQube</span><span class="project-tag">Twistlock</span><span class="project-tag">Checkmarx</span><span class="project-tag">RBAC</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">🐳</div>
+      <div class="project-title">Microservices Containerization</div>
+      <div class="project-desc">Containerized 15+ enterprise microservices using Docker and Docker Compose at Jade Global, achieving full environment parity across DEV, QA, and PROD. Reduced deployment failures by 35%.</div>
+      <div class="project-tags">
+        <span class="project-tag">Docker</span><span class="project-tag">Docker Compose</span><span class="project-tag">Kubernetes</span><span class="project-tag">Helm</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">💰</div>
+      <div class="project-title">AWS Cost Optimization</div>
+      <div class="project-desc">Identified and eliminated underutilized AWS resources using Cost Explorer and CloudWatch metrics analysis. Implemented right-sizing recommendations and auto-scaling policies, reducing monthly infrastructure spend by 25%.</div>
+      <div class="project-tags">
+        <span class="project-tag">AWS Cost Explorer</span><span class="project-tag">CloudWatch</span><span class="project-tag">Auto Scaling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications & Education</div>
+  <div class="cert-list">
+    <div class="cert-item">
+      <div class="cert-badge">☁️</div>
+      <div>
+        <div class="cert-name">AWS Certified Solutions Architect — Associate</div>
+        <div class="cert-issuer">Amazon Web Services</div>
+      </div>
+      <div class="cert-status">Certified</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-badge" style="background: linear-gradient(135deg, #003087, #0057b7);">🎓</div>
+      <div>
+        <div class="cert-name">Master of Science, Computer Science</div>
+        <div class="cert-issuer">University of Memphis, TN — Aug 2022 – May 2024</div>
+      </div>
+      <div class="cert-status" style="background:#e8eef8; color: var(--accent);">Graduate</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="section-label">Let's Connect</div>
+      <div class="section-title">Get in Touch</div>
+      <p class="contact-desc">Open to senior DevOps, Platform Engineering, and Cloud Infrastructure roles. Feel free to reach out directly.</p>
+    </div>
+    <div class="contact-right">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div class="contact-detail"><span>Email</span>sharatchandra8978@gmail.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div class="contact-detail"><span>Phone</span>(408) 304-0603</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail"><span>Location</span>California, USA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Sharat Chandra · Senior DevOps Engineer · Built with care
+</footer>
+
+</body>
+</html>
